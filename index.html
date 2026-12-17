@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estación Creativa | Feria Barrio Bisquert - FYVESTAMPERIA</title>
+  <title>Estación Creativa | Nuevo Local FYVESTAMPERIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Shrikhand&display=swap" rel="stylesheet">
@@ -22,6 +22,8 @@
       --sun-yellow: #FAD643;
       --tomato-red: #DF3B2B;
       --sky-blue: #4697D2;
+      --logo-bag-green: #3A8050;
+      --logo-pink-text: #F2B5D4;
     }
 
     * {
@@ -86,6 +88,26 @@
     .neo-btn:active {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
+    /* Logo en código SVG */
+    .brand-logo-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .logo-estacion-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      fill: var(--logo-pink-text);
+    }
+
+    .logo-creativa-label {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      fill: var(--logo-pink-text);
+      letter-spacing: -0.02em;
     }
 
     /* Bandeja metálica */
@@ -160,12 +182,35 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- PLANTILLA DE LOGO EN CÓDIGO (SVG) -->
+  <template id="logo-estacion-template">
+    <svg class="brand-logo-svg" viewBox="0 0 220 220" role="img" aria-label="Logo Estación Creativa">
+      <!-- Asa de la bolsa -->
+      <path
+        d="M66 92 C64 38, 154 38, 152 92"
+        fill="none"
+        stroke="#3A8050"
+        stroke-width="11"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Cuerpo de la bolsa -->
+      <path
+        d="M44 92 C44 87, 50 86, 56 87 C92 91, 128 91, 164 87 C170 86, 176 87, 176 92 L173 166 C172 182, 152 190, 110 190 C68 190, 48 182, 47 166 Z"
+        fill="#3A8050"
+      />
+      <!-- Texto Estación -->
+      <text x="61" y="125" class="logo-estacion-label" font-size="18">Estación</text>
+      <!-- Texto creativa -->
+      <text x="58" y="156" class="logo-creativa-label" font-size="34">creativa</text>
+    </svg>
+  </template>
+
   <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
   <header class="sticky top-0 z-40 bg-[#F4EFEA]/95 backdrop-blur-sm border-b-4 border-[#1A1A1A]">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <a href="#inicio" class="flex items-center gap-2 group">
-        <span class="inline-block w-4 h-4 rounded-full bg-[#C4F0D2] border-2 border-[#1A1A1A]"></span>
-        <span class="inline-block w-4 h-4 rounded-full bg-[#F564B8] border-2 border-[#1A1A1A] -ml-3"></span>
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="logo-slot w-10 h-10 rounded-xl bg-white border-2 border-[#1A1A1A] p-0.5 shadow-[2px_2px_0px_#1A1A1A] flex items-center justify-center overflow-hidden"></span>
         <span class="font-display font-bold text-lg tracking-tight">ESTACIÓN CREATIVA</span>
       </a>
 
@@ -173,8 +218,8 @@
         <a href="#cuenta-regresiva" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#C4F0D2] transition">Días</a>
         <a href="#paso-a-paso" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#FAD643] transition">Paso a Paso</a>
         <a href="#productos" class="px-3 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] hover:bg-[#F564B8] hover:text-white transition">Catálogo</a>
-        <a href="#arma-tu-box" class="px-3 py-1.5 rounded-full bg-[#C4F0D2] border-2 border-[#1A1A1A] hover:bg-[#A285CA] hover:text-white transition">Arma tu Box</a>
-        <a href="#info-feria" class="px-3 py-1.5 rounded-full bg-[#FAD643] border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition">Ubicación</a>
+        <a href="#arma-tu-box" class="px-3 py-1.5 rounded-full bg-[#C4F0D2] border-2 border-[#1A1A1A] hover:bg-[#A285CA] hover:text-white transition">Pedido & Box</a>
+        <a href="#info-feria" class="px-3 py-1.5 rounded-full bg-[#FAD643] border-2 border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition">Nuevo Local</a>
       </nav>
     </div>
   </header>
@@ -184,7 +229,12 @@
     <!-- HERO INSPIRADO EN EL FLYER -->
     <section class="max-w-4xl mx-auto px-4 pt-6 pb-10 text-center">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] mb-3 text-xs sm:text-sm font-extrabold tracking-wide uppercase">
-        <span>✨ FERIA BARRIO BISQUERT • FYVESTAMPERIA ✨</span>
+        <span>✨ NUEVO LOCAL FYVESTAMPERIA • VILLA PARQUE SAN MARTÍN ✨</span>
+      </div>
+
+      <!-- LOGO EN CÓDIGO PRINCIPAL -->
+      <div class="flex justify-center mb-2">
+        <div class="logo-slot w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border-3 border-[#1A1A1A] p-1.5 shadow-[4px_4px_0px_#1A1A1A] animate-float flex items-center justify-center overflow-hidden"></div>
       </div>
 
       <!-- TÍTULO ESTACIÓN -->
@@ -200,7 +250,7 @@
         <!-- ETIQUETA OVALADA LILA -->
         <div class="lilac-oval px-5 py-2 sm:px-7 sm:py-2.5 inline-block absolute -top-4 -right-1 sm:-right-6 z-30 animate-float">
           <p class="font-display font-bold text-white text-base sm:text-xl leading-tight tracking-wide drop-shadow-[1px_2px_0px_#1A1A1A]">
-            18 AL 24
+            19 AL 24
           </p>
           <p class="text-[10px] sm:text-xs font-black text-white tracking-widest uppercase drop-shadow-[1px_1px_0px_#1A1A1A]">
             DICIEMBRE
@@ -209,16 +259,15 @@
 
         <div class="cafeteria-tray">
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-white drop-shadow-[1px_1px_0px_#1A1A1A] mb-2">
-            👆 Toca cada compartimento de la bandeja para descubrir lo que tenemos
+            👆 Toca cada compartimento de la bandeja para descubrir lo que tenemos en el local
           </p>
 
-          <!-- GRILLA DE 6 COMPARTIMENTOS COMO EL FLYER -->
+          <!-- GRILLA DE 6 COMPARTIMENTOS -->
           <div class="grid grid-cols-12 gap-3 sm:gap-4">
 
-            <!-- COLUMNA IZQUIERDA LARGA: Stickers, Chapitas y Termos -->
+            <!-- COLUMNA IZQUIERDA LARGA: Stickers y Chapitas -->
             <button onclick="openTrayModal('stickers')" class="tray-well col-span-4 row-span-2 p-3 flex flex-col items-center justify-between min-h-[250px] sm:min-h-[300px] text-left group" title="Ver Stickers y Chapitas">
               <div class="w-full flex flex-col items-center gap-2 sm:gap-3">
-                <!-- Sticker Tomate Kawaii -->
                 <svg class="w-12 h-12 sm:w-14 sm:h-14 sticker-cutout" viewBox="0 0 100 100">
                   <circle cx="50" cy="54" r="38" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
                   <circle cx="50" cy="55" r="31" fill="#DF3B2B" stroke="#1A1A1A" stroke-width="3"/>
@@ -228,7 +277,6 @@
                   <path d="M46 63 Q50 67 54 63" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
 
-                <!-- Sticker Gatito con Lentes -->
                 <svg class="w-12 h-12 sm:w-14 sm:h-14 sticker-cutout" viewBox="0 0 100 100">
                   <path d="M22 45 L25 18 L43 32 Q50 30 57 32 L75 18 L78 45 Q84 62 72 74 Q50 85 28 74 Q16 62 22 45 Z" fill="#F6E5D6" stroke="#1A1A1A" stroke-width="4"/>
                   <polygon points="24,46 47,46 44,60 27,60" fill="#1A1A1A"/>
@@ -237,7 +285,6 @@
                   <path d="M45 66 Q50 71 55 66" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
 
-                <!-- Sticker Botella / Taza -->
                 <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
                   <rect x="25" y="12" width="50" height="96" rx="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
                   <rect x="33" y="34" width="34" height="64" rx="8" fill="#59C3C3" stroke="#1A1A1A" stroke-width="3"/>
@@ -253,13 +300,11 @@
             <!-- COLUMNA CENTRAL SUPERIOR: Llaveros -->
             <button onclick="openTrayModal('llaveros')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[120px] sm:min-h-[142px]" title="Ver Llaveros">
               <div class="flex items-center justify-center gap-2 my-auto">
-                <!-- Llavero Tulipán -->
                 <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
                   <circle cx="50" cy="14" r="8" fill="none" stroke="#1A1A1A" stroke-width="3.5"/>
                   <path d="M30 42 C30 28 42 28 50 38 C58 28 70 28 70 42 C70 62 50 70 50 70 C50 70 30 62 30 42 Z" fill="#F26B7A" stroke="#1A1A1A" stroke-width="3.5"/>
                   <path d="M50 70 L50 104 M50 92 L34 78 M50 92 L66 78" stroke="#4CA64C" stroke-width="6" stroke-linecap="round"/>
                 </svg>
-                <!-- Llavero Honguito -->
                 <svg class="w-12 h-14 sm:w-14 sm:h-16 sticker-cutout" viewBox="0 0 100 120">
                   <path d="M20 58 C20 26 80 26 80 58 Z" fill="#DF3B2B" stroke="#1A1A1A" stroke-width="3.5"/>
                   <circle cx="38" cy="43" r="6" fill="#F7EAD9"/>
@@ -275,9 +320,8 @@
               </span>
             </button>
 
-            <!-- COLUMNA DERECHA SUPERIOR: Tote Bags, Poleras y Tazas -->
-            <button onclick="openTrayModal('textil')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[120px] sm:min-h-[142px]" title="Ver Tote Bags, Poleras y Tazas">
-              <!-- Tote Bag con flores retro -->
+            <!-- COLUMNA DERECHA SUPERIOR: Tote Bags y Poleras -->
+            <button onclick="openTrayModal('textil')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[120px] sm:min-h-[142px]" title="Ver Tote Bags y Poleras">
               <svg class="w-16 h-16 sm:w-20 sm:h-20 sticker-cutout my-auto" viewBox="0 0 110 120">
                 <path d="M38 38 L38 18 C38 10 72 10 72 18 L72 38" fill="none" stroke="#E8DEC8" stroke-width="6"/>
                 <path d="M38 38 L38 18 C38 10 72 10 72 18 L72 38" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
@@ -295,7 +339,6 @@
 
             <!-- COMPARTIMENTO CENTRAL MEDIO: Estampados Personalizados -->
             <button onclick="openTrayModal('estampados')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[115px] sm:min-h-[142px]" title="Estampados Personalizados">
-              <!-- Nubecita Kawaii -->
               <svg class="w-16 h-12 sm:w-20 sm:h-14 sticker-cutout my-auto" viewBox="0 0 120 80">
                 <path d="M30 62 H90 A18 18 0 0 0 92 27 A24 24 0 0 0 46 22 A20 20 0 0 0 30 62 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
                 <circle cx="48" cy="45" r="3" fill="#1A1A1A"/>
@@ -311,7 +354,6 @@
 
             <!-- COMPARTIMENTO DERECHA MEDIO: Tazas y Bolsas Misteriosas -->
             <button onclick="openTrayModal('sorpresas')" class="tray-well col-span-4 p-3 flex flex-col items-center justify-between min-h-[115px] sm:min-h-[142px]" title="Tazas y Bolsas Misteriosas">
-              <!-- Espejo Corazón / Sorpresa -->
               <svg class="w-14 h-14 sm:w-16 sm:h-16 sticker-cutout my-auto" viewBox="0 0 100 110">
                 <path d="M50 66 C22 48 16 24 34 16 C43 12 50 22 50 22 C50 22 57 12 66 16 C84 24 78 48 50 66 Z" fill="#D8CEF0" stroke="#1A1A1A" stroke-width="3.5"/>
                 <path d="M50 58 C29 44 25 27 37 22 C43 19 50 27 50 27 C50 27 57 19 63 22 C75 27 71 44 50 58 Z" fill="#E6F4FA" stroke="#1A1A1A" stroke-width="2"/>
@@ -354,15 +396,15 @@
       <!-- SUBTÍTULO INFERIOR DEL FLYER -->
       <div class="mt-4">
         <p class="font-display font-bold text-lg sm:text-2xl tracking-wider uppercase text-[#1A1A1A]">
-          FERIA BARRIO BISQUERT - FYVESTAMPERIA
+          NUEVO LOCAL FYVESTAMPERIA • PASAJE MARTA SAAVEDRA 272
         </p>
         <p class="text-sm sm:text-base font-bold text-neutral-700 max-w-xl mx-auto mt-1">
-          Tu parada obligatoria esta Navidad para armar regalos únicos, estampar tus ideas y llevarte sorpresas hechas con amor.
+          Villa Parque San Martín, Rengo — 19 al 24 de diciembre (10:00 a 21:00 hrs; día 24 hasta las 14:00 hrs).
         </p>
 
         <div class="mt-5 flex flex-wrap justify-center gap-3">
           <a href="#arma-tu-box" class="neo-btn bg-[#F564B8] text-white font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg">
-            🎁 Armar mi Box Creativa
+            🎁 Crear Pedido por DM
           </a>
           <a href="#info-feria" class="neo-btn bg-[#C4F0D2] text-[#1A1A1A] font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg">
             📍 Cómo llegar & Horarios
@@ -371,7 +413,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 1: CUENTA REGRESIVA Y RASTREADOR DE DÍAS (18 AL 24 DIC) -->
+    <!-- SECCIÓN 1: CUENTA REGRESIVA Y RASTREADOR DE DÍAS (19 AL 24 DIC) -->
     <section id="cuenta-regresiva" class="max-w-5xl mx-auto px-4 py-8">
       <div class="neo-box bg-white rounded-3xl p-6 sm:p-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-3 border-[#1A1A1A] pb-5">
@@ -380,10 +422,10 @@
               ⏳ Calendario en Vivo
             </span>
             <h3 id="countdown-heading" class="font-display font-bold text-2xl sm:text-3xl text-[#1A1A1A]">
-              ¡Falta muy poco para abrir la Estación!
+              ¡Falta muy poco para abrir el nuevo local!
             </h3>
             <p id="countdown-subtext" class="text-sm font-bold text-neutral-600 mt-1">
-              Del 18 al 24 de diciembre en Feria Barrio Bisquert • Horario: 13:00 a 22:00 hrs.
+              19 al 24 de diciembre en Pasaje Marta Saavedra 272 • Horario: 10:00 a 21:00 hrs (día 24 hasta las 14:00 hrs).
             </p>
           </div>
 
@@ -408,52 +450,48 @@
           </div>
         </div>
 
-        <!-- BARRA DE PROGRESO DE LOS 7 DÍAS DE FERIA -->
+        <!-- BARRA DE PROGRESO DE LOS 6 DÍAS (19 AL 24 DIC) -->
         <div class="mt-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h4 class="font-display font-bold text-lg flex items-center gap-2">
-              <span>🗓️ Estado de los 7 días de feria:</span>
+              <span>🗓️ Estado de los días (19 al 24 Dic):</span>
               <span id="days-remaining-pill" class="text-xs font-black bg-[#C4F0D2] px-3 py-1 rounded-full border-2 border-[#1A1A1A]">
-                7 días disponibles
+                6 días disponibles
               </span>
             </h4>
 
-            <!-- Simulador para que la dueña o visitantes prueben cómo se ve cada día -->
             <div class="flex items-center gap-1.5 text-xs">
               <span class="font-bold text-neutral-500">Vista previa fecha:</span>
               <select id="date-simulator" onchange="updateCalendarState()" class="bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-lg px-2 py-1 font-bold text-xs cursor-pointer">
                 <option value="auto">Fecha real de hoy</option>
-                <option value="2026-12-15T15:00:00">Antes de feria (15 Dic)</option>
-                <option value="2026-12-18T15:00:00">Día 1 (18 Dic - Inauguración)</option>
-                <option value="2026-12-21T16:00:00">Día 4 (21 Dic - Mitad de feria)</option>
-                <option value="2026-12-24T14:00:00">Día 7 (24 Dic - Último día)</option>
+                <option value="2026-12-17T16:16:00">Hoy (17 Dic - Previa)</option>
+                <option value="2026-12-19T12:00:00">Día 1 (19 Dic - Apertura 10:00)</option>
+                <option value="2026-12-21T16:00:00">Día 3 (21 Dic - 10:00 a 21:00)</option>
+                <option value="2026-12-24T11:30:00">Día 6 (24 Dic - Hasta las 14:00)</option>
               </select>
             </div>
           </div>
 
-          <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-            <!-- Generado dinámicamente por JS -->
-          </div>
+          <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: EL PASO A PASO DENTRO DEL STAND -->
+    <!-- SECCIÓN 2: EL PASO A PASO DENTRO DEL LOCAL -->
     <section id="paso-a-paso" class="max-w-5xl mx-auto px-4 py-8">
       <div class="text-center mb-7">
         <span class="inline-block bg-[#FAD643] text-[#1A1A1A] text-xs font-black px-3.5 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-          ✨ Experiencia en el Stand ✨
+          ✨ Experiencia en el Local ✨
         </span>
         <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A]">
           ¿Cómo funciona la Estación Creativa?
         </h3>
         <p class="text-sm sm:text-base font-bold text-neutral-700 mt-1">
-          Sigue estos 4 pasos cuando visites nuestro puesto en Feria Barrio Bisquert:
+          Sigue estos 4 pasos cuando visites el nuevo local de FYVESTAMPERIA en Pasaje Marta Saavedra 272:
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- PASO 1 -->
         <div class="neo-box bg-[#C4F0D2] rounded-3xl p-5 flex flex-col justify-between relative">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
@@ -461,7 +499,7 @@
             </div>
             <h4 class="font-display font-bold text-xl mb-2">Explora la Bandeja</h4>
             <p class="text-sm font-bold text-neutral-800 leading-relaxed">
-              Recorre nuestras mesas repletas de <strong>stickers</strong>, chapitas, llaveros personalizados y llaveros de muchos diseños, nuestras icónicas tote bags, tazas y poleras estampadas.
+              Recorre nuestras mesas repletas de <strong>stickers</strong>, chapitas, llaveros personalizados y llaveros de muchos diseños, nuestras icónicas tote bags y poleras estampadas con diseños originales, y tazas.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/20 text-xs font-black uppercase">
@@ -469,7 +507,6 @@
           </div>
         </div>
 
-        <!-- PASO 2 -->
         <div class="neo-box bg-white rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-[#F564B8] text-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
@@ -477,15 +514,14 @@
             </div>
             <h4 class="font-display font-bold text-xl mb-2">Personaliza en Vivo</h4>
             <p class="text-sm font-bold text-neutral-800 leading-relaxed">
-              Elige entre todos los diseños disponibles dentro del puesto para estampar tu polera, tote bag o taza al momento.
+              Elige entre todos los diseños disponibles dentro del local para estampar tu polera, tote bag o taza al momento.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/20 text-xs font-black uppercase text-[#F564B8]">
-            🎨 Estampado en el stand
+            🎨 Diseños del local al instante
           </div>
         </div>
 
-        <!-- PASO 3 -->
         <div class="neo-box bg-[#FAD643] rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-white border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
@@ -501,7 +537,6 @@
           </div>
         </div>
 
-        <!-- PASO 4 -->
         <div class="neo-box bg-[#A285CA] text-white rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-white text-[#1A1A1A] border-3 border-[#1A1A1A] flex items-center justify-center font-display font-bold text-xl shadow-[3px_3px_0px_#1A1A1A] mb-4">
@@ -531,7 +566,6 @@
           </h3>
         </div>
 
-        <!-- FILTROS INTERACTIVOS -->
         <div class="flex flex-wrap gap-2">
           <button onclick="filterProducts('all')" class="filter-btn active neo-btn bg-[#1A1A1A] text-white text-xs font-black px-3.5 py-2 rounded-xl" data-filter="all">Todos</button>
           <button onclick="filterProducts('papelería')" class="filter-btn neo-btn bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-2 rounded-xl" data-filter="papelería">Stickers & Chapitas</button>
@@ -540,23 +574,21 @@
         </div>
       </div>
 
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Generado por JS -->
-      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- PROMOCIONES ESPECIALES DE FERIA -->
+      <!-- PROMOCIONES ESPECIALES DEL NUEVO LOCAL -->
       <div class="mt-8 neo-box bg-[#FAD643] rounded-3xl p-6 sm:p-7">
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <span class="bg-[#1A1A1A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
-              🔥 Promos Exclusivas Feria Barrio Bisquert
+              🔥 Promos Exclusivas del Nuevo Local
             </span>
             <h4 class="font-display font-bold text-2xl sm:text-3xl mt-2">
               Combos Navideños FYVESTAMPERIA
             </h4>
           </div>
           <a href="#arma-tu-box" class="neo-btn bg-white text-[#1A1A1A] font-display font-bold px-5 py-2.5 rounded-2xl text-sm">
-            Simular mi combo ↓
+            Armar mi pedido ↓
           </a>
         </div>
 
@@ -576,55 +608,69 @@
           <div class="bg-white border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[3px_3px_0px_#1A1A1A]">
             <span class="text-xs font-black bg-[#A285CA] text-white px-2.5 py-0.5 rounded-full border border-[#1A1A1A]">SORPRESA EXTRA</span>
             <p class="font-display font-bold text-lg mt-2">Sticker de regalo por seguirnos</p>
-            <p class="text-xs font-bold text-neutral-600 mt-1">Muestra en el stand que sigues a @fyvestamperia y elige un sticker gratis.</p>
+            <p class="text-xs font-bold text-neutral-600 mt-1">Muestra en el local que sigues a @fyvestamperia y elige un sticker gratis.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 4: CONSTRUCTOR INTERACTIVO "ARMA TU BOX CREATIVA" -->
+    <!-- SECCIÓN 4: CONSTRUCTOR DE PEDIDO Y BOX -> ENVIAR DIRECTO A INSTAGRAM DM -->
     <section id="arma-tu-box" class="max-w-5xl mx-auto px-4 py-8">
       <div class="neo-box bg-[#C4F0D2] rounded-3xl p-6 sm:p-8">
         <div class="text-center max-w-2xl mx-auto mb-6">
           <span class="inline-block bg-white text-[#1A1A1A] text-xs font-black px-3.5 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-            🎮 Zona Interactiva
+            💌 Pedido Directo a Instagram
           </span>
           <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A]">
-            Arma tu Box Creativa Virtual
+            Arma tu Pedido & Box Creativa
           </h3>
           <p class="text-sm sm:text-base font-bold text-neutral-800 mt-1">
-            Selecciona qué productos te gustaría meter en tu bandeja o box de regalo para tener tu lista lista cuando vengas al stand:
+            Selecciona tus productos, escribe tu nombre o detalles y envíalo directo por mensaje interno (DM) a <strong>@fyvestamperia</strong>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- SELECTOR DE ÍTEMS -->
-          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3" id="box-builder-items">
-            <!-- Generado por JS -->
-          </div>
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3" id="box-builder-items"></div>
 
-          <!-- BANDEJA DEL USUARIO -->
           <div class="lg:col-span-5 bg-white border-3 border-[#1A1A1A] rounded-3xl p-5 shadow-[5px_5px_0px_#1A1A1A]">
             <div class="flex items-center justify-between border-b-2 border-[#1A1A1A] pb-3">
               <h4 class="font-display font-bold text-xl flex items-center gap-2">
-                <span>🧺 Tu Bandeja</span>
+                <span>🧺 Tu Pedido</span>
                 <span id="box-count" class="bg-[#F564B8] text-white text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-[#1A1A1A]">0</span>
               </h4>
               <button onclick="clearBox()" class="text-xs font-black underline hover:text-[#DF3B2B]">Vaciar</button>
             </div>
 
-            <div id="selected-box-list" class="my-4 min-h-[140px] max-h-[240px] overflow-y-auto space-y-2">
-              <p class="text-sm font-bold text-neutral-400 text-center py-8">
-                Aún no agregas productos. ¡Toca los botones de la izquierda para llenar tu box! ✨
+            <div id="selected-box-list" class="my-4 min-h-[120px] max-h-[210px] overflow-y-auto space-y-2">
+              <p class="text-sm font-bold text-neutral-400 text-center py-7">
+                Aún no agregas productos. ¡Toca los botones de la izquierda para armar tu pedido! ✨
               </p>
             </div>
 
-            <div class="pt-3 border-t-2 border-[#1A1A1A] space-y-2">
-              <button onclick="copyBoxList()" class="neo-btn w-full bg-[#FAD643] text-[#1A1A1A] font-display font-bold py-3 rounded-2xl text-sm sm:text-base">
-                📋 Copiar mi lista para llevar al stand
+            <div class="space-y-2.5 mb-4">
+              <div>
+                <label for="customer-name" class="block text-xs font-black uppercase text-[#1A1A1A] mb-1">
+                  Tu nombre (opcional)
+                </label>
+                <input id="customer-name" type="text" placeholder="Ej: Vale / @tu_usuario" class="w-full bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:bg-white" />
+              </div>
+              <div>
+                <label for="customer-note" class="block text-xs font-black uppercase text-[#1A1A1A] mb-1">
+                  Nota o diseño del local (opcional)
+                </label>
+                <input id="customer-note" type="text" placeholder="Ej: Talla M, retiro en el local o consulta..." class="w-full bg-[#F4EFEA] border-2 border-[#1A1A1A] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:bg-white" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <button onclick="sendOrderViaInstagramDM()" class="neo-btn w-full bg-[#F564B8] text-white font-display font-bold py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>📸 Enviar pedido por DM de Instagram</span>
+              </button>
+              <button onclick="copyBoxList()" class="neo-btn w-full bg-[#FAD643] text-[#1A1A1A] font-display font-bold py-2.5 rounded-2xl text-xs sm:text-sm">
+                📋 Solo copiar texto del pedido
               </button>
               <p id="copy-feedback" class="text-center text-xs font-black text-[#37A34A] hidden">
-                ¡Lista copiada! Muéstrala en el stand de FYVESTAMPERIA 🎉
+                ¡Pedido copiado! Si no se pegó solo en el DM, aprieta Pegar y enviar 🎉
               </p>
             </div>
           </div>
@@ -635,25 +681,24 @@
     <!-- SECCIÓN 5: UBICACIÓN, HORARIOS Y CONTACTO -->
     <section id="info-feria" class="max-w-5xl mx-auto px-4 py-8 pb-14">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- TARJETA UBICACIÓN -->
         <div class="neo-box bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <span class="inline-block bg-[#C4F0D2] text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
-              📍 Punto de Encuentro
+            <span class="inline-block bg-[#FAD643] text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
+              📍 Nuevo Local FYVESTAMPERIA
             </span>
             <h3 class="font-display font-bold text-2xl sm:text-3xl mb-3">
-              Feria Barrio Bisquert
+              Pasaje Marta Saavedra 272
             </h3>
             <p class="text-sm sm:text-base font-bold text-neutral-700 leading-relaxed">
-              Encuéntranos en el stand de <strong>FYVESTAMPERIA - Estación Creativa</strong> en la tradicional Feria Navideña Barrio Bisquert (Rengo). Busca nuestro letrero verde menta y rosa chicle.
+              Te esperamos en el nuevo local de <strong>FYVESTAMPERIA - Estación Creativa</strong> en <strong>Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo</strong>.
             </p>
 
             <div class="mt-5 space-y-3">
               <div class="flex items-start gap-3 bg-[#F4EFEA] p-3.5 rounded-2xl border-2 border-[#1A1A1A]">
                 <span class="text-xl">🗓️</span>
                 <div>
-                  <p class="font-display font-bold text-sm">Fechas de la Feria</p>
-                  <p class="text-xs sm:text-sm font-bold text-neutral-700">Del viernes 18 al jueves 24 de diciembre</p>
+                  <p class="font-display font-bold text-sm">Fechas de Estación Creativa</p>
+                  <p class="text-xs sm:text-sm font-bold text-neutral-700">Del viernes 19 al jueves 24 de diciembre</p>
                 </div>
               </div>
 
@@ -661,14 +706,14 @@
                 <span class="text-xl">⏰</span>
                 <div>
                   <p class="font-display font-bold text-sm">Horario de Atención</p>
-                  <p class="text-xs sm:text-sm font-bold text-neutral-700">Todos los días de 13:00 a 22:00 hrs</p>
+                  <p class="text-xs sm:text-sm font-bold text-neutral-700">19 al 23 dic: 10:00 a 21:00 hrs • 24 dic: 10:00 a 14:00 hrs</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-3 bg-[#F4EFEA] p-3.5 rounded-2xl border-2 border-[#1A1A1A]">
                 <span class="text-xl">💳</span>
                 <div>
-                  <p class="font-display font-bold text-sm">Medios de Pago en el Stand</p>
+                  <p class="font-display font-bold text-sm">Medios de Pago en el Local</p>
                   <p class="text-xs sm:text-sm font-bold text-neutral-700">Efectivo, Transferencia y Tarjetas (Débito / Crédito)</p>
                 </div>
               </div>
@@ -676,13 +721,12 @@
           </div>
 
           <div class="mt-6">
-            <a href="https://www.google.com/maps/search/?api=1&query=Barrio+Bisquert+Rengo" target="_blank" rel="noopener noreferrer" class="neo-btn block text-center bg-[#F564B8] text-white font-display font-bold py-3 rounded-2xl">
-              🗺️ Abrir Barrio Bisquert en Google Maps
+            <a href="https://www.google.com/maps/search/?api=1&query=Pasaje+Marta+Saavedra+272+Villa+Parque+San+Martin+Rengo" target="_blank" rel="noopener noreferrer" class="neo-btn block text-center bg-[#F564B8] text-white font-display font-bold py-3 rounded-2xl">
+              🗺️ Abrir en Google Maps
             </a>
           </div>
         </div>
 
-        <!-- TARJETA PREGUNTAS FRECUENTES & REDES -->
         <div class="neo-box bg-[#A285CA] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <span class="inline-block bg-white text-[#1A1A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#1A1A1A] uppercase mb-2">
@@ -698,7 +742,7 @@
                   ¿Cómo funcionan los estampados personalizados?
                 </summary>
                 <p class="text-xs sm:text-sm font-bold text-neutral-700 mt-2">
-                  ¡Sí! Puedes elegir entre todos los diseños disponibles dentro del puesto y lo estampamos en tu polera, tote bag o taza en el momento.
+                  Puedes elegir entre todos los diseños disponibles dentro del local y lo estampamos en tu polera, tote bag o taza.
                 </p>
               </details>
 
@@ -713,19 +757,19 @@
 
               <details class="bg-white border-2 border-[#1A1A1A] rounded-2xl p-3.5 shadow-[3px_3px_0px_#1A1A1A]">
                 <summary class="font-display font-bold text-sm sm:text-base cursor-pointer">
-                  ¿Puedo armar una caja con varios productos?
+                  ¿Cómo se envían los pedidos desde la web?
                 </summary>
                 <p class="text-xs sm:text-sm font-bold text-neutral-700 mt-2">
-                  ¡Totalmente! Tenemos boxes de distintos tamaños para que combines tazas, stickers, llaveros y poleras en un solo paquete de regalo.
+                  Armas tu lista en la sección de pedido, copias el mensaje automáticamente y se abre nuestro DM de Instagram para coordinar tu encargo o retiro en el local.
                 </p>
               </details>
             </div>
           </div>
 
           <div class="mt-6 bg-white text-[#1A1A1A] border-3 border-[#1A1A1A] rounded-2xl p-4 shadow-[4px_4px_0px_#1A1A1A] text-center">
-            <p class="font-display font-bold text-base">Síguenos para ver adelantos diarios</p>
-            <p class="text-xs font-bold text-neutral-600 mb-3">Subimos reposición de stickers y diseños nuevos cada día de feria</p>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="neo-btn inline-block bg-[#C4F0D2] text-[#1A1A1A] font-display font-bold px-5 py-2 rounded-xl text-sm">
+            <p class="font-display font-bold text-base">Escríbenos directo o síguenos</p>
+            <p class="text-xs font-bold text-neutral-600 mb-3">Subimos reposición de stickers y novedades del nuevo local</p>
+            <a href="https://www.instagram.com/fyvestamperia/" target="_blank" rel="noopener noreferrer" class="neo-btn inline-block bg-[#C4F0D2] text-[#1A1A1A] font-display font-bold px-5 py-2 rounded-xl text-sm">
               📸 @fyvestamperia
             </a>
           </div>
@@ -737,8 +781,11 @@
 
   <!-- FOOTER -->
   <footer class="bg-[#1A1A1A] text-white py-6 px-4 text-center border-t-4 border-[#1A1A1A]">
-    <p class="font-display font-bold text-lg text-[#C4F0D2]">ESTACIÓN CREATIVA • FYVESTAMPERIA</p>
-    <p class="text-xs font-bold text-neutral-300 mt-1">Feria Barrio Bisquert • 18 al 24 de Diciembre • 13:00 a 22:00 hrs</p>
+    <div class="flex items-center justify-center gap-2.5 mb-2">
+      <span class="logo-slot w-10 h-10 rounded-xl bg-[#F4EFEA] border-2 border-white p-0.5 flex items-center justify-center overflow-hidden"></span>
+      <p class="font-display font-bold text-lg text-[#C4F0D2]">ESTACIÓN CREATIVA • FYVESTAMPERIA</p>
+    </div>
+    <p class="text-xs font-bold text-neutral-300 mt-1">Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo • 19 al 24 Dic (10:00 a 21:00; 24 Dic hasta 14:00)</p>
   </footer>
 
   <!-- MODAL DE COMPARTIMENTO DE BANDEJA -->
@@ -754,24 +801,35 @@
       <p id="modal-desc" class="text-sm font-bold text-neutral-700 leading-relaxed mb-4">Descripción</p>
       <ul id="modal-bullets" class="space-y-2 text-xs sm:text-sm font-bold text-[#1A1A1A] mb-5"></ul>
       <a href="#arma-tu-box" onclick="closeTrayModal()" class="neo-btn block text-center bg-[#FAD643] text-[#1A1A1A] font-display font-bold py-2.5 rounded-2xl">
-        Agregar a mi Box Virtual →
+        Agregar a mi Pedido →
       </a>
     </div>
   </div>
 
   <script>
-    // DATOS DE LOS 7 DÍAS DE FERIA (18 AL 24 DE DICIEMBRE)
+    const INSTAGRAM_USER = 'fyvestamperia';
+    const NEW_LOCATION_LABEL = 'Pasaje Marta Saavedra 272, Villa Parque San Martín, Rengo';
+
+    // Montar logo SVG desde <template id="logo-estacion-template">
+    function mountCodeLogo() {
+      const tpl = document.getElementById('logo-estacion-template');
+      if (!tpl) return;
+      document.querySelectorAll('.logo-slot').forEach(slot => {
+        slot.innerHTML = '';
+        slot.appendChild(tpl.content.cloneNode(true));
+      });
+    }
+
+    // Días del 19 al 24 de diciembre (el 24 cierra a las 14:00 hrs)
     const feriaDays = [
-      { day: 18, weekday: 'Viernes', tag: '🎉 Inauguración', note: 'Apertura oficial 13:00 hrs' },
-      { day: 19, weekday: 'Sábado', tag: '✨ Full Stock', note: 'Estampados en vivo' },
-      { day: 20, weekday: 'Domingo', tag: '🎁 Tarde Familiar', note: 'Nuevas Mystery Bags' },
-      { day: 21, weekday: 'Lunes', tag: '🔥 Mitad de Feria', note: 'Reposición de stickers' },
-      { day: 22, weekday: 'Martes', tag: '🎨 Personaliza', note: 'Arma tu Box Navideña' },
-      { day: 23, weekday: 'Miércoles', tag: '⚡ Previa Navidad', note: 'Últimos cupos estampado' },
-      { day: 24, weekday: 'Jueves', tag: '🎄 Cierre 22:00', note: 'Último día de feria' }
+      { day: 19, weekday: 'Sábado', closeHour: 21, tag: '🎉 Apertura Local', note: '10:00 a 21:00 hrs' },
+      { day: 20, weekday: 'Domingo', closeHour: 21, tag: '✨ Full Stock', note: '10:00 a 21:00 hrs' },
+      { day: 21, weekday: 'Lunes', closeHour: 21, tag: '🎁 Tarde Creativa', note: '10:00 a 21:00 hrs' },
+      { day: 22, weekday: 'Martes', closeHour: 21, tag: '🔥 Personaliza', note: '10:00 a 21:00 hrs' },
+      { day: 23, weekday: 'Miércoles', closeHour: 21, tag: '⚡ Previa Navidad', note: '10:00 a 21:00 hrs' },
+      { day: 24, weekday: 'Jueves', closeHour: 14, tag: '🎄 Cierre 14:00', note: '10:00 a 14:00 hrs' }
     ];
 
-    // CONTENIDO INTERACTIVO DE LA BANDEJA METÁLICA
     const trayDetails = {
       stickers: {
         badge: 'Compartimento 1 • Papelería & Pines',
@@ -780,7 +838,7 @@
         bullets: [
           '✨ Stickers individuales y packs temáticos exclusivos',
           '📌 Chapitas ilustradas para mochilas, estuches y chaquetas',
-          '🔥 Promo feria: Lleva 5 stickers y paga solo 4'
+          '🔥 Promo: Lleva 5 stickers y paga solo 4'
         ]
       },
       llaveros: {
@@ -800,16 +858,16 @@
         bullets: [
           '👜 Nuestras icónicas tote bags',
           '👕 Poleras estampadas con diseños originales',
-          '🎨 Puedes elegir entre todos los diseños disponibles dentro del puesto'
+          '🎨 Puedes elegir entre todos los diseños disponibles dentro del local'
         ]
       },
       estampados: {
         badge: 'Compartimento 4 • Taller en Vivo',
         title: 'Estampados Personalizados',
-        desc: 'Elige entre todos los diseños disponibles dentro del puesto y nosotros estampamos tu producto ahí mismo.',
+        desc: 'Elige entre todos los diseños disponibles dentro del local y nosotros estampamos tu producto ahí mismo.',
         bullets: [
-          '⚡ Estampado rápido con los diseños del puesto',
-          '🖼️ Variedad de gráficos y estilos ilustrados en el stand',
+          '⚡ Estampado rápido con los diseños del local',
+          '🖼️ Variedad de gráficos y estilos ilustrados en el lugar',
           '💝 Crea un regalo único hecho a tu medida'
         ]
       },
@@ -835,7 +893,6 @@
       }
     };
 
-    // CATÁLOGO DE PRODUCTOS
     const catalogProducts = [
       {
         id: 'stickers',
@@ -875,7 +932,7 @@
         category: 'textil',
         color: '#59C3C3',
         emoji: '🎨',
-        desc: 'Estampamos tu polera, tote bag o taza con cualquiera de los diseños disponibles dentro del puesto.'
+        desc: 'Estampamos tu polera, tote bag o taza con cualquiera de los diseños disponibles dentro del local.'
       },
       {
         id: 'mystery',
@@ -887,7 +944,6 @@
       }
     ];
 
-    // ÍTEMS PARA EL CONSTRUCTOR DE BOX
     const builderOptions = [
       { id: 'b-stickers', label: 'Pack de Stickers', emoji: '✨' },
       { id: 'b-taza', label: 'Taza Estampada', emoji: '☕' },
@@ -895,14 +951,13 @@
       { id: 'b-polera', label: 'Polera Diseño Original', emoji: '👕' },
       { id: 'b-chapita', label: 'Chapitas', emoji: '📌' },
       { id: 'b-llavero', label: 'Llavero Personalizado / Diseño', emoji: '🔑' },
-      { id: 'b-estampado', label: 'Estampado con Diseño del Puesto', emoji: '🎨' },
+      { id: 'b-estampado', label: 'Estampado con Diseño del Local', emoji: '🎨' },
       { id: 'b-mystery', label: 'Bolsa Misteriosa', emoji: '🎲' },
       { id: 'b-box', label: 'Box / Caja de Regalo', emoji: '🎁' }
     ];
 
     let selectedBox = {};
 
-    // INICIALIZAR CATÁLOGO
     function renderProducts(filter = 'all') {
       const grid = document.getElementById('products-grid');
       const filtered = filter === 'all'
@@ -924,8 +979,8 @@
             <p class="text-sm font-bold text-neutral-700 leading-relaxed">${item.desc}</p>
           </div>
           <div class="mt-4 pt-3 border-t-2 border-[#1A1A1A]/15 flex justify-between items-center">
-            <span class="text-xs font-black text-neutral-500">Disponible en feria</span>
-            <a href="#arma-tu-box" class="text-xs font-black underline hover:text-[#F564B8]">Añadir a Box →</a>
+            <span class="text-xs font-black text-neutral-500">Disponible en el local</span>
+            <a href="#arma-tu-box" class="text-xs font-black underline hover:text-[#F564B8]">Añadir a Pedido →</a>
           </div>
         </div>
       `).join('');
@@ -944,7 +999,6 @@
       renderProducts(category);
     }
 
-    // INICIALIZAR CONSTRUCTOR DE BOX
     function renderBuilderButtons() {
       const container = document.getElementById('box-builder-items');
       container.innerHTML = builderOptions.map(opt => `
@@ -991,8 +1045,8 @@
 
       if (entries.length === 0) {
         list.innerHTML = `
-          <p class="text-sm font-bold text-neutral-400 text-center py-8">
-            Aún no agregas productos. ¡Toca los botones de la izquierda para llenar tu box! ✨
+          <p class="text-sm font-bold text-neutral-400 text-center py-7">
+            Aún no agregas productos. ¡Toca los botones de la izquierda para armar tu pedido! ✨
           </p>
         `;
         return;
@@ -1013,23 +1067,58 @@
       `).join('');
     }
 
+    function buildOrderMessage() {
+      const entries = Object.entries(selectedBox);
+      const customerName = document.getElementById('customer-name').value.trim();
+      const customerNote = document.getElementById('customer-note').value.trim();
+
+      const lines = entries.map(([, item]) => `${item.emoji} ${item.qty}x ${item.label}`).join('\n');
+      let msg = `Hola @${INSTAGRAM_USER}! Quiero hacer este pedido de Estación Creativa:\n\n${lines}`;
+
+      if (customerName) {
+        msg += `\n\n👤 Nombre: ${customerName}`;
+      }
+      if (customerNote) {
+        msg += `\n📝 Nota: ${customerNote}`;
+      }
+      msg += `\n📍 Nuevo Local: ${NEW_LOCATION_LABEL} (19 al 24 Dic • 10:00 a 21:00 hrs; 24 Dic hasta 14:00 hrs)`;
+      return msg;
+    }
+
     function copyBoxList() {
       const entries = Object.entries(selectedBox);
       if (entries.length === 0) {
-        alert('¡Primero agrega algún producto a tu bandeja virtual!');
+        alert('¡Primero agrega algún producto a tu pedido!');
         return;
       }
-      const lines = entries.map(([, item]) => `• ${item.qty}x ${item.label}`).join('\n');
-      const text = `🎁 Mi Lista Estación Creativa (FYVESTAMPERIA):\n${lines}\n📍 Feria Barrio Bisquert (18 al 24 Dic • 13:00 a 22:00 hrs)`;
-
+      const text = buildOrderMessage();
       navigator.clipboard.writeText(text).then(() => {
         const fb = document.getElementById('copy-feedback');
         fb.classList.remove('hidden');
-        setTimeout(() => fb.classList.add('hidden'), 3500);
+        setTimeout(() => fb.classList.add('hidden'), 4000);
       });
     }
 
-    // MODAL DE BANDEJA
+    function sendOrderViaInstagramDM() {
+      const entries = Object.entries(selectedBox);
+      if (entries.length === 0) {
+        alert('¡Primero agrega al menos un producto a tu pedido para enviarlo por DM!');
+        return;
+      }
+      const text = buildOrderMessage();
+      const dmUrl = `https://www.instagram.com/${INSTAGRAM_USER}/`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).finally(() => {
+          const fb = document.getElementById('copy-feedback');
+          fb.classList.remove('hidden');
+          window.open(dmUrl, '_blank', 'noopener,noreferrer');
+        });
+      } else {
+        window.open(dmUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
     function openTrayModal(key) {
       const data = trayDetails[key];
       if (!data) return;
@@ -1052,7 +1141,6 @@
       modal.classList.remove('flex');
     }
 
-    // LÓGICA DE CUENTA REGRESIVA Y DÍAS PASADOS / RESTANTES
     function getReferenceDate() {
       const sim = document.getElementById('date-simulator').value;
       if (sim !== 'auto') {
@@ -1064,8 +1152,8 @@
     function updateCalendarState() {
       const now = getReferenceDate();
       const year = now.getFullYear();
-      const startFeria = new Date(`${year}-12-18T13:00:00-03:00`);
-      const endFeria = new Date(`${year}-12-24T22:00:00-03:00`);
+      const startFeria = new Date(`${year}-12-19T10:00:00-03:00`);
+      const endFeria = new Date(`${year}-12-24T14:00:00-03:00`);
 
       const heading = document.getElementById('countdown-heading');
       const subtext = document.getElementById('countdown-subtext');
@@ -1074,17 +1162,16 @@
       let targetDate = startFeria;
       if (now >= startFeria && now <= endFeria) {
         targetDate = endFeria;
-        heading.textContent = '🎉 ¡ESTAMOS EN VIVO EN LA FERIA!';
-        subtext.textContent = 'Tiempo restante antes del cierre final el 24 de diciembre a las 22:00 hrs.';
+        heading.textContent = '🎉 ¡ESTAMOS ABIERTOS EN EL NUEVO LOCAL!';
+        subtext.textContent = 'Tiempo restante antes del cierre final el 24 de diciembre a las 14:00 hrs.';
       } else if (now > endFeria) {
         heading.textContent = '💖 ¡Gracias por visitar Estación Creativa!';
-        subtext.textContent = 'La edición 18 al 24 de diciembre ha finalizado. ¡Nos vemos pronto!';
+        subtext.textContent = 'La edición del 19 al 24 de diciembre en el nuevo local ha finalizado. ¡Nos vemos pronto!';
       } else {
-        heading.textContent = '⏳ Cuenta regresiva para la Estación Creativa';
-        subtext.textContent = 'Abrimos el viernes 18 de diciembre a las 13:00 hrs en Feria Barrio Bisquert.';
+        heading.textContent = '⏳ Cuenta regresiva para abrir el nuevo local';
+        subtext.textContent = `Abrimos el sábado 19 de diciembre a las 10:00 hrs en ${NEW_LOCATION_LABEL}.`;
       }
 
-      // Actualizar números del contador
       const diff = Math.max(0, targetDate - now);
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -1096,12 +1183,12 @@
       document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
       document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
 
-      // Renderizar tarjetas de los 7 días (18 al 24 Dic)
       const grid = document.getElementById('days-grid');
       let remainingCount = 0;
 
       grid.innerHTML = feriaDays.map(d => {
-        const dayEnd = new Date(`${year}-12-${d.day}T22:00:00-03:00`);
+        const closeStr = String(d.closeHour).padStart(2, '0') + ':00:00-03:00';
+        const dayEnd = new Date(`${year}-12-${d.day}T${closeStr}`);
         const isSameMonth = now.getMonth() === 11;
         const isToday = isSameMonth && now.getDate() === d.day;
         const isPassed = now > dayEnd;
@@ -1138,15 +1225,15 @@
       }).join('');
 
       if (remainingCount === 0) {
-        pill.textContent = 'Feria finalizada';
+        pill.textContent = 'Edición finalizada';
       } else if (remainingCount === 1) {
         pill.textContent = '¡Queda solo 1 día!';
       } else {
-        pill.textContent = `Quedan ${remainingCount} días de feria`;
+        pill.textContent = `Quedan ${remainingCount} días`;
       }
     }
 
-    // ARRANQUE
+    mountCodeLogo();
     renderProducts('all');
     renderBuilderButtons();
     updateCalendarState();
